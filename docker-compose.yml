@@ -1,0 +1,16 @@
+services:
+  dashboard:
+    build: .
+    image: ftad-dashboard:latest
+    container_name: ftad-dashboard
+    ports:
+      - "8501:8501"
+    environment:
+      FTAD_LOG_LEVEL: INFO
+      FTAD_CONTAMINATION: "0.03"
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+      - ./models:/app/models
+      - ./logs:/app/logs
+    restart: unless-stopped
